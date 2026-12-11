@@ -21,8 +21,11 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  font-family: 'Press Start 2P', cursive;
   background-color: #f7f7f7;
+}
+
+body, .score, .highscore, .separator, .start-screen {
+  font-family: 'Press Start 2P', monospace;
 }
   
   .world {
