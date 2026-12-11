@@ -107,3 +107,18 @@
 .hide {
   display: none;
 }
+
+@media (max-width: 768px) {
+  .start-screen {
+    font-size: 4vmin;
+    width: 90%;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .score,
+  .highscore,
+  .separator {
+    font-size: 3.5vmin;
+  }
+}
