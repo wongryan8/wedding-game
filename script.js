@@ -156,19 +156,20 @@ function handleLose() {
 }
 
 function setPixelToWorldScale() {
-  let worldToPixelScale
-  const isPortrait = window.innerHeight > window.innerWidth
+  const world = document.querySelector("[data-world]")
+  if (!world) return
 
-  // Use a narrower, taller box on vertical phone screens so everything looks much bigger
+  const isPortrait = window.innerHeight > window.innerWidth
   const effectiveWidth = isPortrait ? 70 : WORLD_WIDTH
   const effectiveHeight = isPortrait ? 42 : WORLD_HEIGHT
 
+  let worldToPixelScale
   if (window.innerWidth / window.innerHeight < effectiveWidth / effectiveHeight) {
     worldToPixelScale = window.innerWidth / effectiveWidth
   } else {
     worldToPixelScale = window.innerHeight / effectiveHeight
   }
 
-  worldElem.style.width = `${effectiveWidth * worldToPixelScale}px`
-  worldElem.style.height = `${effectiveHeight * worldToPixelScale}px`
+  world.style.width = `${effectiveWidth * worldToPixelScale}px`
+  world.style.height = `${effectiveHeight * worldToPixelScale}px`
 }
