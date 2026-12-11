@@ -1,7 +1,7 @@
 const dinoElem = document.querySelector("[data-dino]")
 const isMobilePortrait = window.innerHeight > window.innerWidth
-const JUMP_SPEED = isMobilePortrait ? 0.58 : 0.45
-const GRAVITY = isMobilePortrait ? 0.0018 : 0.0015
+const JUMP_SPEED = isMobilePortrait ? 0.65 : 0.45
+const GRAVITY = isMobilePortrait ? 0.0024 : 0.0015
 const DINO_FRAME_COUNT = 3
 const FRAME_TIME = 100
 let gameSound = new Audio("audio/press_sound.mp3")
@@ -23,7 +23,7 @@ function setupDino() {
   document.removeEventListener("keydown", onJump)
   document.removeEventListener("touchstart", onJump)
   document.addEventListener("keydown", onJump)
-  document.addEventListener("touchstart", onJump)
+  document.addEventListener("touchstart", onJump, { passive: false })
 }
 
 function updateDino(delta, speedScale) {
@@ -68,6 +68,7 @@ function handleJump(delta) {
 }
 
 function onJump(e) {
+  if (e.type === "touchstart") e.preventDefault()
   if ((e.type === "keydown" && e.code !== "Space") || isJumping) return
 
   yVelocity = JUMP_SPEED

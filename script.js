@@ -13,6 +13,7 @@ highscoreElem.innerHTML = `<span class="high">HI</span> ${highScore}`
 
 setPixelToWorldScale()
 window.addEventListener("resize", setPixelToWorldScale)
+document.addEventListener("touchmove", e => e.preventDefault(), { passive: false })
 document.addEventListener("keydown", handleStart, { once: true })
 document.addEventListener("touchstart", handleStart, { once: true })
 
@@ -129,7 +130,7 @@ function handleStart() {
   document.removeEventListener("touchstart", handleStart)
 
   lastTime = null
-  speedScale = window.innerHeight > window.innerWidth ? 1.45 : 1
+  speedScale = window.innerHeight > window.innerWidth ? 2.2 : 1
   score = 0
   buildingLeft = 100
   hasWonThisRun = false

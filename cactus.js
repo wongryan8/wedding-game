@@ -1,7 +1,7 @@
 const CACTUS_SPEED = 0.05
 const isMobilePortraitCactus = window.innerHeight > window.innerWidth
-const CACTUS_INTERVAL_MIN = isMobilePortraitCactus ? 850 : 500
-const CACTUS_INTERVAL_MAX = isMobilePortraitCactus ? 2400 : 2000
+const CACTUS_INTERVAL_MIN = isMobilePortraitCactus ? 1050 : 500
+const CACTUS_INTERVAL_MAX = isMobilePortraitCactus ? 2500 : 2000
 const worldElem = document.querySelector("[data-world]")
 
 let nextCactusTime
