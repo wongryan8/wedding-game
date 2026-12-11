@@ -159,15 +159,18 @@ function setPixelToWorldScale() {
   const world = document.querySelector("[data-world]")
   if (!world) return
 
-  const isPortrait = window.innerHeight > window.innerWidth
+  const viewW = window.innerWidth || document.documentElement.clientWidth
+  const viewH = window.innerHeight || document.documentElement.clientHeight
+  const isPortrait = viewH > viewW
+
   const effectiveWidth = isPortrait ? 70 : WORLD_WIDTH
   const effectiveHeight = isPortrait ? 42 : WORLD_HEIGHT
 
   let worldToPixelScale
-  if (window.innerWidth / window.innerHeight < effectiveWidth / effectiveHeight) {
-    worldToPixelScale = window.innerWidth / effectiveWidth
+  if (viewW / viewH < effectiveWidth / effectiveHeight) {
+    worldToPixelScale = viewW / effectiveWidth
   } else {
-    worldToPixelScale = window.innerHeight / effectiveHeight
+    worldToPixelScale = viewH / effectiveHeight
   }
 
   world.style.width = `${effectiveWidth * worldToPixelScale}px`
