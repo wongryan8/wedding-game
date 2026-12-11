@@ -1,0 +1,167 @@
+const WORLD_WIDTH = 100
+const WORLD_HEIGHT = 30
+const SPEED_SCALE_INCREASE = 0.00001
+const WIN_SCORE = 200
+
+const scoreElem = document.querySelector("[data-score]")
+const highscoreElem = document.querySelector("[data-Highscore]")
+const startScreenElem = document.querySelector("[data-start-screen]")
+const buildingElem = document.querySelector("[data-building]")
+
+let highScore = Number(localStorage.getItem("dinoHighScore")) || 0
+highscoreElem.innerHTML = `<span class="high">HI</span> ${highScore}`
+
+setPixelToWorldScale()
+window.addEventListener("resize", setPixelToWorldScale)
+document.addEventListener("keydown", handleStart, { once: true })
+document.addEventListener("touchstart", handleStart, { once: true })
+
+let lastTime
+let speedScale
+let score
+let buildingLeft
+let hasWonThisRun
+
+function update(time) {
+  if (lastTime == null) {
+    lastTime = time
+    window.requestAnimationFrame(update)
+    return
+  }
+  const delta = time - lastTime
+
+  updateclouds(delta, speedScale)
+  updateGround(delta, speedScale)
+  updateDino(delta, speedScale)
+  updateSpeedScale(delta)
+  updateScore(delta)
+
+  if (!hasWonThisRun && score >= WIN_SCORE - 80) {
+    updateBuilding(delta, speedScale)
+  } else {
+    if (!buildingElem.classList.contains("hide")) {
+      updateBuilding(delta, speedScale)
+      if (buildingLeft <= -30) buildingElem.classList.add("hide")
+    }
+    updateCactus(delta, speedScale)
+  }
+
+  if (checkLose()) return handleLose()
+  if (!hasWonThisRun && checkWin()) return handleWin()
+
+  lastTime = time
+  window.requestAnimationFrame(update)
+}
+
+function updateBuilding(delta, speedScale) {
+  if (buildingElem.classList.contains("hide")) {
+    buildingElem.classList.remove("hide")
+    buildingLeft = 100
+    document.querySelectorAll("[data-cactus]").forEach(cactus => cactus.remove())
+  }
+  buildingLeft -= delta * speedScale * 0.05
+  buildingElem.style.setProperty("--left", buildingLeft)
+}
+
+function checkWin() {
+  if (buildingElem.classList.contains("hide")) return false
+  return buildingLeft <= 10
+}
+
+function handleWin() {
+  hasWonThisRun = true
+  updateHighScore()
+
+  const dinoElem = document.querySelector("[data-dino]")
+  dinoElem.src = "images/dino.png"
+
+  startScreenElem.textContent = "YOU WON! Tap or press any key to continue"
+  startScreenElem.classList.remove("hide")
+  setTimeout(() => {
+    document.addEventListener("keydown", handleContinue, { once: true })
+    document.addEventListener("touchstart", handleContinue, { once: true })
+  }, 500)
+}
+
+function handleContinue() {
+  document.removeEventListener("keydown", handleContinue)
+  document.removeEventListener("touchstart", handleContinue)
+
+  lastTime = null
+  startScreenElem.classList.add("hide")
+  window.requestAnimationFrame(update)
+}
+
+function checkLose() {
+  const dinoRect = getDinoRect()
+  return getCactusRects().some(rect => isCollision(rect, dinoRect))
+}
+
+function isCollision(rect1, rect2) {
+  return (
+    rect1.left < rect2.right &&
+    rect1.top < rect2.bottom &&
+    rect1.right > rect2.left &&
+    rect1.bottom > rect2.top
+  )
+}
+
+function updateSpeedScale(delta) {
+  speedScale += delta * SPEED_SCALE_INCREASE
+}
+
+function updateScore(delta) {
+  score += delta * 0.01
+  scoreElem.textContent = Math.floor(score)
+}
+
+function updateHighScore() {
+  const finalScore = Math.floor(score)
+  if (finalScore > highScore) {
+    highScore = finalScore
+    localStorage.setItem("dinoHighScore", highScore)
+    highscoreElem.innerHTML = `<span class="high">HI</span> ${highScore}`
+  }
+}
+
+function handleStart() {
+  document.removeEventListener("keydown", handleStart)
+  document.removeEventListener("touchstart", handleStart)
+
+  lastTime = null
+  speedScale = 1
+  score = 0
+  buildingLeft = 100
+  hasWonThisRun = false
+  buildingElem.classList.add("hide")
+  startScreenElem.textContent = "Tap or press any key to Start"
+  setupclouds()
+  setupGround()
+  setupDino()
+  setupCactus()
+  startScreenElem.classList.add("hide")
+  window.requestAnimationFrame(update)
+}
+
+function handleLose() {
+  updateHighScore()
+  setDinoLose()
+  setTimeout(() => {
+    document.addEventListener("keydown", handleStart, { once: true })
+    document.addEventListener("touchstart", handleStart, { once: true })
+    startScreenElem.textContent = "Game Over - Tap or press any key to Restart"
+    startScreenElem.classList.remove("hide")
+  }, 100)
+}
+
+function setPixelToWorldScale() {
+  let worldToPixelScale
+  if (window.innerWidth / window.innerHeight < WORLD_WIDTH / WORLD_HEIGHT) {
+    worldToPixelScale = window.innerWidth / WORLD_WIDTH
+  } else {
+    worldToPixelScale = window.innerHeight / WORLD_HEIGHT
+  }
+
+  worldElem.style.width = `${WORLD_WIDTH * worldToPixelScale}px`
+  worldElem.style.height = `${WORLD_HEIGHT * worldToPixelScale}px`
+}
