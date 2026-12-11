@@ -130,7 +130,7 @@ function handleStart() {
   document.removeEventListener("touchstart", handleStart)
 
   lastTime = null
-  speedScale = window.innerHeight > window.innerWidth ? 2.2 : 1
+  speedScale = window.innerHeight > window.innerWidth ? 1.75 : 1
   score = 0
   buildingLeft = 100
   hasWonThisRun = false

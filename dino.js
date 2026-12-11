@@ -1,7 +1,7 @@
 const dinoElem = document.querySelector("[data-dino]")
 const isMobilePortrait = window.innerHeight > window.innerWidth
-const JUMP_SPEED = isMobilePortrait ? 0.65 : 0.45
-const GRAVITY = isMobilePortrait ? 0.0024 : 0.0015
+const JUMP_SPEED = isMobilePortrait ? 0.50 : 0.45
+const GRAVITY = isMobilePortrait ? 0.0022 : 0.0015
 const DINO_FRAME_COUNT = 3
 const FRAME_TIME = 100
 let gameSound = new Audio("audio/press_sound.mp3")
