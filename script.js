@@ -76,7 +76,7 @@ function handleWin() {
   const dinoElem = document.querySelector("[data-dino]")
   dinoElem.src = "images/dino.png"
 
-  startScreenElem.innerHTML = "RYAN MADE IT TO KAREN!<br><br>Tap or press any key to continue for a high score.
+  startScreenElem.innerHTML = "RYAN MADE IT TO KAREN!<br><br>Tap or press any key to continue for a high score"
   startScreenElem.classList.remove("hide")
   setTimeout(() => {
     document.addEventListener("keydown", handleContinue, { once: true })
