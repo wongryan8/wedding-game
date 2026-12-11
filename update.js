@@ -1,5 +1,5 @@
 function getCustomProperty(elem, prop) {
-  return parseFloat(getComputedStyle(elem).getPropertyValue(prop)) || 0
+  return parseFloat(elem.style.getPropertyValue(prop)) || 0
 }
 
 function setCustomProperty(elem, prop, value) {

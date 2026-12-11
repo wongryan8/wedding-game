@@ -29,7 +29,7 @@ function update(time) {
     window.requestAnimationFrame(update)
     return
   }
-  const delta = time - lastTime
+  const delta = Math.min(time - lastTime, 50)
 
   updateclouds(delta, speedScale)
   updateGround(delta, speedScale)

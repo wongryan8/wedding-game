@@ -144,3 +144,7 @@ img {
   -webkit-user-select: none;
   user-select: none;
 }
+
+.dino, .ground, .clouds, .cactus, .building {
+  will-change: left, bottom;
+}
