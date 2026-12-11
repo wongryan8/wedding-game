@@ -4,10 +4,6 @@ const JUMP_SPEED = isMobilePortrait ? 0.50 : 0.45
 const GRAVITY = isMobilePortrait ? 0.0022 : 0.0015
 const DINO_FRAME_COUNT = 3
 const FRAME_TIME = 100
-let gameSound = new Audio("audio/press_sound.mp3")
-gameSound.volume = 0.5
-let Collisionsound = new Audio("audio/hit_sound.mp3")
-Collisionsound.volume = 0.5
 
 let isJumping
 let dinoFrame
@@ -37,7 +33,6 @@ function getDinoRect() {
 
 function setDinoLose() {
   dinoElem.src = "images/dino-lose.png"
-  Collisionsound.play()
 }
 
 function handleRun(delta, speedScale) {
@@ -73,5 +68,4 @@ function onJump(e) {
 
   yVelocity = JUMP_SPEED
   isJumping = true
-  gameSound.play()
 }

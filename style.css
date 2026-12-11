@@ -66,6 +66,10 @@ body, .score, .highscore, .separator, .start-screen {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    z-index: 10;
+    background-color: rgba(247, 247, 247, 0.85);
+    padding: 1.5vmin 2.5vmin;
+    border-radius: 8px;
   }
   
   .hide {
