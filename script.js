@@ -129,7 +129,7 @@ function handleStart() {
   document.removeEventListener("touchstart", handleStart)
 
   lastTime = null
-  speedScale = 1
+  speedScale = window.innerHeight > window.innerWidth ? 1.45 : 1
   score = 0
   buildingLeft = 100
   hasWonThisRun = false
@@ -159,8 +159,8 @@ function setPixelToWorldScale() {
   const isPortrait = window.innerHeight > window.innerWidth
 
   // Use a narrower, taller box on vertical phone screens so everything looks much bigger
-  const effectiveWidth = isPortrait ? 55 : WORLD_WIDTH
-  const effectiveHeight = isPortrait ? 45 : WORLD_HEIGHT
+  const effectiveWidth = isPortrait ? 70 : WORLD_WIDTH
+  const effectiveHeight = isPortrait ? 42 : WORLD_HEIGHT
 
   if (window.innerWidth / window.innerHeight < effectiveWidth / effectiveHeight) {
     worldToPixelScale = window.innerWidth / effectiveWidth
