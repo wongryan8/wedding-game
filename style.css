@@ -19,6 +19,9 @@
   .world {
     overflow: hidden;
     position: relative;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   
   .score {
@@ -121,4 +124,11 @@
   .separator {
     font-size: 3.5vmin;
   }
+}
+
+img {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
