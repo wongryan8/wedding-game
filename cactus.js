@@ -55,15 +55,20 @@ function updateCactus(delta, speedScale) {
     currentBirdFrameTime -= BIRD_FRAME_TIME
   }
 
+  // 👇 REPLACE YOUR OLD if (nextCactusTime <= 0) BLOCK WITH THIS:
   if (nextCactusTime <= 0) {
-    // Spawn EITHER a bird OR a ground obstacle, never both at once
-    if (Math.random() < BIRD_SPAWN_CHANCE) {
+    const currentBirdChance = score >= 300 ? 0.50 : BIRD_SPAWN_CHANCE
+
+    if (Math.random() < currentBirdChance) {
       createBird()
     } else {
       createCactus()
     }
-    nextCactusTime =
+
+    const rawNextTime =
       randomNumberBetween(CACTUS_INTERVAL_MIN, CACTUS_INTERVAL_MAX) / speedScale
+    const minSafeGap = isMobilePortraitCactus ? 750 : 600
+    nextCactusTime = Math.max(rawNextTime, minSafeGap)
   }
   nextCactusTime -= delta
 }

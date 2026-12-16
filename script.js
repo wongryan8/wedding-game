@@ -111,10 +111,6 @@ function isCollision(rect1, rect2) {
   )
 }
 
-function updateSpeedScale(delta) {
-  speedScale += delta * SPEED_SCALE_INCREASE
-}
-
 function updateScore(delta) {
   score += delta * 0.01
   scoreElem.textContent = Math.floor(score)
@@ -182,3 +178,17 @@ function setPixelToWorldScale() {
   world.style.width = `${effectiveWidth * worldToPixelScale}px`
   world.style.height = `${effectiveHeight * worldToPixelScale}px`
 }
+
+function updateSpeedScale(delta) {
+  if (score >= 300) {
+    speedScale += delta * 0.00003
+  } else {
+    speedScale += delta * SPEED_SCALE_INCREASE
+  }
+
+  const maxSpeed = window.innerHeight > window.innerWidth ? 2.5 : 2.8
+  if (speedScale > maxSpeed) {
+    speedScale = maxSpeed
+  }
+}
+
