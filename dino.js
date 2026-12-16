@@ -16,6 +16,8 @@ function setupDino() {
   currentFrameTime = 0
   yVelocity = 0
   setCustomProperty(dinoElem, "--bottom", 0)
+  dinoElem.src = "images/dino-run-0.png"
+  dinoElem.classList.remove("lose")
   document.removeEventListener("keydown", onJump)
   document.removeEventListener("touchstart", onJump)
   document.addEventListener("keydown", onJump)
@@ -33,6 +35,7 @@ function getDinoRect() {
 
 function setDinoLose() {
   dinoElem.src = "images/dino-lose.png"
+  dinoElem.classList.add("lose")
 }
 
 function handleRun(delta, speedScale) {

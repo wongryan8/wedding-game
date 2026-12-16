@@ -151,3 +151,32 @@ img {
 .dino, .ground, .clouds, .cactus, .building {
   will-change: left, bottom;
 }
+
+.world.win-active {
+  overflow: visible;
+}
+
+/* Desktop (PC) placement: sits high in the sky above building.png */
+.start-screen.win-message {
+  top: 14% !important;
+  transform: translate(-50%, 0);
+  width: 90%;
+  max-width: 700px;
+  text-align: center;
+  line-height: 1.5;
+  background-color: transparent;
+}
+
+/* Mobile (Portrait) placement: sits above .world between the logo and HI score */
+@media (max-width: 768px) and (orientation: portrait) {
+  .start-screen.win-message {
+    top: -16% !important;
+    transform: translate(-50%, -50%);
+    width: 95vw;
+  }
+}
+
+.dino.lose {
+  height: 22%;
+  width: auto;
+}

@@ -78,6 +78,8 @@ function handleWin() {
 
   startScreenElem.innerHTML = "RYAN MADE IT TO KAREN!<br><br>Tap or press any key to continue for a high score"
   startScreenElem.classList.remove("hide")
+  document.querySelector("[data-world]").classList.add("win-active")
+  startScreenElem.classList.add("win-message")
   setTimeout(() => {
     document.addEventListener("keydown", handleContinue, { once: true })
     document.addEventListener("touchstart", handleContinue, { once: true })
@@ -90,6 +92,8 @@ function handleContinue() {
 
   lastTime = null
   startScreenElem.classList.add("hide")
+  document.querySelector("[data-world]").classList.remove("win-active")
+  startScreenElem.classList.remove("win-message")
   window.requestAnimationFrame(update)
 }
 
@@ -136,6 +140,8 @@ function handleStart() {
   hasWonThisRun = false
   buildingElem.classList.add("hide")
   startScreenElem.textContent = "Tap or press any key to Start"
+  document.querySelector("[data-world]").classList.remove("win-active")
+  startScreenElem.classList.remove("win-message")
   setupclouds()
   setupGround()
   setupDino()
