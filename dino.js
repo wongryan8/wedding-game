@@ -1,7 +1,7 @@
 const dinoElem = document.querySelector("[data-dino]")
 const isMobilePortrait = window.innerHeight > window.innerWidth
-const JUMP_SPEED = isMobilePortrait ? 0.50 : 0.45
-const GRAVITY = isMobilePortrait ? 0.0022 : 0.0015
+const JUMP_SPEED = isMobilePortrait ? 0.48 : 0.45
+const GRAVITY = isMobilePortrait ? 0.00195 : 0.0015
 const DINO_FRAME_COUNT = 3
 const FRAME_TIME = 100
 
